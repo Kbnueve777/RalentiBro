@@ -1,0 +1,241 @@
+* {
+    scroll-behavior: smooth;
+    color: white;
+    font-family: "DM Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: weight;
+    font-style: normal;
+    text-decoration: none;
+    margin: 0;
+}
+
+
+body {
+    background-color: black;
+}
+
+h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: fit-content;
+    /* background-color: red; */
+    font-size: 6rem;
+    transition: 0.7s;
+}
+
+nav ul{
+    /* background-color: red; */
+    display: flex;
+    gap: 50px;
+    width: fit-content;
+    list-style: none;
+    margin-right: 50px;
+    font-size: 1rem;
+}
+
+.logo img {
+    width: 150px;
+    height: auto;
+    /* background-color:red; */
+    margin-left: 50px;
+    cursor: pointer;
+}
+
+nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    z-index: 9999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+
+/* Générée par IA : ajoute des bandes de scanlines en arrière plan */
+.scanback{
+    /* 'transparent' gère l'opacité */
+    background: linear-gradient(to bottom,
+            transparent 80%,
+            rgba(255, 255, 255, 0.069) 51%);
+    background-size: 100% 4px;
+    z-index: -1;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+a {
+    color: rgb(206, 204, 204);
+    text-transform: capitalize;
+    text-decoration: none;
+    position: relative;
+}
+
+a:not(.logo-link, .retour-top):hover{
+    color: white;
+}
+
+a::before{
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: white;
+    transition: all 0.5s;
+}
+
+a:not(.logo-link, .retour-top):hover::before {
+    width: 100%;
+}
+
+
+/* Flèche vers le bas pour indiquer qu'il faut scroller (IA) */
+.chevron {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-right: 3px solid currentColor;
+    border-bottom: 3px solid currentColor;
+    transform: rotate(45deg);
+    color: white;
+    margin-bottom: 10px;
+}
+
+.retour-top{
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    padding: 10px;
+    border: 3px solid white;
+    border-radius: 999px;
+    width: 35px;
+    height: 35px;
+    background-color: rgb(0, 0, 0);
+    border-radius: 50%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    rotate: 180deg;
+    z-index: 9999;
+
+}
+
+.retour-top .chevron {
+    width: 15px;
+    height: 15px;
+    border-right: 3px solid white;
+    border-bottom: 3px solid white;
+}
+
+.retour-top:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(20px);
+}
+
+.scroll-indicator{
+    position: absolute;
+    display: block;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    bottom: 5%;
+    left: 50%;
+    translate: -50% -50%;
+    transition: 0.7s;
+}
+
+
+section {
+    width: 100%;
+    height: 100vh;
+    margin-bottom: 200px;
+}
+
+.image-container{
+    position: relative;
+    border: solid rgba(255, 255, 255, 0.1);
+    width: 90%;
+    height: 225px;
+    margin-top: 100px;
+    margin-right: auto;
+    margin-left: auto;
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.voiture{
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    translate: -50% -50%;
+}
+
+.fumee{
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -20;
+    opacity: 0.1;
+    transition: 3s;
+}
+
+#Explication{
+    position: relative;
+    width: 90%;
+    margin-inline: auto;
+    /* background-color: red; */
+}
+
+#Explication h2{
+    font-size: 3rem;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    width: fit-content;
+    margin-right: auto;
+    margin-left: auto;
+    /* background-color: aqua; */
+}
+
+#Explication p{
+    max-width: 500px;
+    font-size: 1.25rem;
+    /* background-color: red; */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.explication{
+    text-align: center;
+    justify-content: center;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    /* background-color: blue; */
+}
+
+
+
+
+footer{
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background-color: rgb(0, 0, 0);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
