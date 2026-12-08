@@ -98,7 +98,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const ctx = canvas.getContext('2d');
 
   const TOTAL = 151;
-  const chemin = i => `frames/${String(i + 1).padStart(4, '0')}.webp`;
+  function chemin(i) {
+    return `frames/${String(i + 1).padStart(4, '0')}.webp`;
+  }
 
   const frames = new Array(TOTAL);
   let cible = 0;      // progression du scroll (0 à 1)
@@ -127,10 +129,13 @@ document.addEventListener("DOMContentLoaded", () => {
   function charger(i) {
     return new Promise(resolve => {
       const img = new Image();
-      img.onload = () => { frames[i] = img; resolve(); };
+      img.onload = () => {
+        frames[i] = img; resolve();
+      };
       img.onerror = resolve; // ne bloque pas si une image manque
       img.src = chemin(i);
     });
+
   }
 
   async function init() {
@@ -147,13 +152,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const scene = document.getElementById('scene');
-  const nav = document.querySelector("nav")
-
 
   window.addEventListener('scroll', () => {
     const rect = scene.getBoundingClientRect();
     const distance = scene.offsetHeight - window.innerHeight;
     cible = Math.min(1, Math.max(0, -rect.top / distance));
+
   });
 
 
@@ -164,6 +168,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (index !== derniere && frames[index]) {
       afficher(frames[index]);
       derniere = index;
+
+      //Met le canvas à 90vw à la 75e image
+      if (index >= 74) {
+        canvas.style.width = "90vw";
+      } else {
+        canvas.style.width = "100%";
+      }
     }
     requestAnimationFrame(boucle);
   }

@@ -240,15 +240,17 @@ footer{
     align-items: center;
 }
 
-#Graphique1{
-    background-color: aqua;
-    height: 400vh;
-}
 
-#canvas{
-    width: 80vw;
-    height: auto;
-    background-color: red;
-    position: sticky; top: 0; width: 100%; height: 100vh; display: block;
+#scene {
+  height: 500vh;
 }
-
+#scene canvas {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  z-index: -10;
+  padding-top: 100px;
+  /* background-color: red; */
+}
