@@ -1,12 +1,35 @@
 document.addEventListener("DOMContentLoaded", () => {
   console.log("Le DOM est entièrement chargé.");
 
+
+
+
+  // const body = document.querySelector("body")
+  // let bodyClass = body.classList.contains
+
+  // animeBtn = document.querySelector(".btn-animation")
+  // animeBtn.addEventListener("click", () => {
+
+  //   if (bodyClass == "animation-on") {
+  //     body.classList.remove("animation-on")
+  //     console.log("animation desactive")
+  //   } else {
+  //     body.classList.add("animation-on")
+  //     console.log("animation active")
+  //   }
+
+  // })
+
   const hauteur = window.innerHeight;
   const scrollInd = document.querySelector(".scroll-indicator")
   const titre = document.querySelector("h1")
   let sectionExp = document.getElementById("Explication")
   const voiture = document.querySelector(".voiture")
   const fumee = document.querySelector(".fumee")
+
+
+  //Active les animation (par defaut activées)
+
 
   //donne la distance de l'élément avec la fenêtre
   function GetSize(e) {
@@ -67,6 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
   })
 
 
+
   // Surligne le lien du menu correspondant à la section visible
   const accueilSection = document.getElementById("Accueil");
   const explicationSection = document.getElementById("Explication");
@@ -86,7 +110,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+
   window.addEventListener("scroll", surlignerLien);
+
+
+
 
   //_________________________
   //  ANIMATION DU CANVAS 
@@ -102,6 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return `frames/${String(i + 1).padStart(4, '0')}.webp`;
   }
 
+  //crée un tableau vide de 151 cases pour stocker les images
   const frames = new Array(TOTAL);
   let cible = 0;      // progression du scroll (0 à 1)
   let actuel = 0;     // progression lissée
@@ -171,9 +200,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
       //Met le canvas à 90vw à la 75e image
       if (index >= 74) {
-        canvas.style.width = "90vw";
+
+        canvas.style.width = "90%";
+        canvas.style.margin = "0";
+        canvas.style.paddingTop = "100px";
+
       } else {
         canvas.style.width = "100%";
+        canvas.style.margin = "0";
+        canvas.style.paddingTop = "100px";
+      }
+
+      if (index === 150) {
+        console.log("Animation terminée !");
+        console.log("Frames[150] :", frames[150]);
+
+        frames[150].alt = "Les radars en France en 2025 : nombre par type. Il y a : 554 radars de type ETD, 605 radars de type ETF, 496 radars de type ETFR, 1492 radars de type ETT et 162 autres radars";
+        console.log("alt", frames[150].alt);
       }
     }
     requestAnimationFrame(boucle);

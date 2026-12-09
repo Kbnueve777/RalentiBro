@@ -160,7 +160,6 @@ a:not(.logo-link, .retour-top):hover::before {
 section {
     width: 100%;
     height: 100vh;
-    margin-bottom: 200px;
 }
 
 .image-container{
@@ -197,6 +196,8 @@ section {
     position: relative;
     width: 90%;
     margin-inline: auto;
+    margin-top: 100px;
+    padding-top: 100px;
     /* background-color: red; */
 }
 
@@ -227,9 +228,6 @@ section {
     /* background-color: blue; */
 }
 
-
-
-
 footer{
     position: relative;
     width: 100%;
@@ -240,10 +238,10 @@ footer{
     align-items: center;
 }
 
-
 #scene {
   height: 500vh;
 }
+
 #scene canvas {
   position: sticky;
   top: 0;
@@ -253,4 +251,48 @@ footer{
   z-index: -10;
   padding-top: 100px;
   /* background-color: red; */
+}
+
+
+#Graphique-1 h3 {
+    font-size: 2rem;
+    text-align: center;
+    justify-content: center;
+    width: fit-content;
+    margin-left: 30px;
+    margin-right: auto;
+    margin-top: 50px;
+    text-decoration: underline;
+}
+
+table {
+    width: fit-content;
+    margin-left: 30px;
+    margin-right: auto;
+    margin-top: 50px;
+    border-collapse: collapse;
+    border: 1px solid rgba(255, 255, 255, 1);
+}
+
+td, th {
+    width: 300px;
+    border: 1px solid rgba(255, 255, 255, 1);
+    padding: 10px;
+    text-align: left;
+}
+
+#autres {
+    text-align: center;
+    justify-content: center;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-animation{
+    cursor: pointer;
+    position: fixed;
+    top: 50%;
+    left: 5%;
+    z-index: 9999;
 }
