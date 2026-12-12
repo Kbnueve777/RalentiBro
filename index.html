@@ -22,7 +22,7 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
         rel="stylesheet">
 
-
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.21.0/dist/maplibre-gl.css" />
 
 
 </head>
@@ -70,9 +70,86 @@
         <canvas id="canvas"></canvas>
     </section>
 
+    <!-- Graphique sur les recettes des radars -->
+    <section id="graphique2">
+        <script src="graphiqueRecette.js" type="module"></script>
+
+        <div class="graphiqueRecette">
+            <h2>Recette des radars</h2>
+        </div>
+    </section>
+
+    <section class="carteRadar">
+  <div class="dispositionCarte">
+    <h2>Carte des radars</h2>
+    <div class="contenantFiltre">
+      <div class="filtres">
+        <label for="typeRadar">Type de radars&nbsp;:</label>
+        <select name="typeRadar" id="typeRadar">
+          <option value="">--Veuillez choisir une option--</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-wrapper" id="map-wrapper">
+    <div id="map"></div>
+    <div class="map-lock-overlay" id="map-overlay">
+      <span>Cliquez sur la carte pour interagir</span>
+    </div>
+  </div>
+
+  <script type="module" src="mapRadar.js"></script>
+</section>
+
+        
+  <div id="popup">
+  <div class="popupMention" id="popupMention">
+    <button type="button" id="close" aria-label="Fermer">
+      <img src="Images/cross-svgrepo-com.svg" height="50" width="50" alt="Fermer">
+    </button>
+    <div class="contenue">
+      <h2>Mentions légales</h2>
+      <h3>Éditeur du site web :</h3>
+      <p></p>
+    </div>
+  </div>
+</div>
+
+<div id="popup2">
+  <div class="popupContacter" id="popupContacter">
+    <button type="button" id="close2" aria-label="Fermer">
+      <img src="Images/cross-svgrepo-com.svg" height="50" width="50" alt="Fermer">
+    </button>
+    <div class="contenue">
+      <h2>Yogan CHRÉTIEN</h2>
+      
+    <ul>
+        <li><a href="https://www.linkedin.com/in/yogan-chr%C3%A9tien/" target="_blank">Linkedin</a></li>
+        <li><a href="https://github.com/Kbnueve777" target="_blank">Github</a></li>
+        <li><a href="mailto:yogan.chpro@gmail.com">yogan.chpro@gmail.com</a></li>
+    </ul>
+      <h2>Matthias MARÉCHAL</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/matthias-marechal/" target="_blank">Linkedin</a></li>
+        <li><a href="https://github.com/matthias77440-ux" target="_blank">Github</a></li>
+        <li><a href="mailto:"></a></li>
+    </ul>
+    </div>
+  </div>
+</div>
+
     <footer>
-        <div class="logo"><a href="#Accueil" class="logo-link"><img src="Images/Logo.svg" alt="RalentiBro"></a></div>
+        <div class="logo">
+            <a href="#Accueil" class="logo-link"><img src="Images/Logo.svg" alt="RalentiBro"></a>
+        </div>
+        <div class="bandeFooter">
+        <a href="#" id="mentionsLegales">Mentions légales</a>
+        <a href="#" id="nousContacter">Nous contacter</a>
+        </div>
     </footer>
+
+
 </body>
 
 </html>

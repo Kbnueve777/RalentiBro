@@ -88,4 +88,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("scroll", surlignerLien);
 
+    const openBtn = document.getElementById("mentionsLegales");
+const closeBtn = document.getElementById("close");
+const fenetre = document.getElementById("popup");
+
+openBtn.addEventListener("click", (e) => {
+    e.preventDefault(); // empêche le lien de recharger ou scroller en haut
+    fenetre.classList.add("open");
 });
+
+closeBtn.addEventListener("click", () => {
+    fenetre.classList.remove("open");
+});
+
+ const openBtn2 = document.getElementById("nousContacter");
+const closeBtn2 = document.getElementById("close2");
+const fenetre2 = document.getElementById("popup2");
+
+openBtn2.addEventListener("click", (e) => {
+    e.preventDefault(); // empêche le lien de recharger ou scroller en haut
+    fenetre2.classList.add("open");
+});
+
+closeBtn2.addEventListener("click", () => {
+    fenetre2.classList.remove("open");
+});
+
+});
+
+
+
+

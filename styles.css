@@ -35,7 +35,7 @@ nav ul{
     font-size: 1rem;
 }
 
-.logo img {
+nav .logo img {
     width: 150px;
     height: auto;
     /* background-color:red; */
@@ -75,7 +75,6 @@ nav{
 
 a {
     color: rgb(206, 204, 204);
-    text-transform: capitalize;
     text-decoration: none;
     position: relative;
 }
@@ -236,6 +235,406 @@ footer{
     height: 200px;
     background-color: rgb(0, 0, 0);
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
+    gap: 30px;
+}
+footer img {
+ width: 150px;
+    height: auto;
+    cursor: pointer;}
+
+.bandeFooter {
+  display: flex;
+
+  margin-inline: 120px;
+  justify-content: space-around;
+  
+  width: 100%;
+}
+
+@media (max-width: 900px) { /* ~768px si 1rem = 16px */
+  
+  .bandeFooter {
+
+  flex-direction: column;
+  align-items: center;
+}
+
+.bandeFooter a {
+  margin-bottom: 30px;
+}
+}
+
+/* graphique recettes radars */
+#graphique2 h2 {
+    display: flex;
+}
+#graphique2 h2 {
+    position: relative;
+    font-size: 2rem;
+}
+
+.graphiqueRecette {
+  position: relative;
+  width: 100%;
+  max-width: 1500px;
+  min-width: 0;
+  margin: 3rem auto;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.graphiqueRecette svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+.graphiqueRecette .filtre-annees,
+.graphiqueRecette .range-double {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Axes X et Y */
+.graphiqueRecette .axis path,
+.graphiqueRecette .axis line {
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 1px;
+}
+
+.graphiqueRecette .axis text {
+  fill: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+/* Points (cercles) */
+.graphiqueRecette .point {
+  fill: #ffffff;
+  stroke: #000000;
+  stroke-width: 2px;
+  cursor: pointer;
+  transition: r 0.18s ease, fill 0.18s ease;
+}
+
+.graphiqueRecette .point:hover {
+  fill: #b11839; /* touche rouge radar/frein discrète au survol */
+  r: 8;
+}
+
+/* Courbe / ligne */
+.graphiqueRecette .line {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* indication sur les points  */
+
+.tooltip-radar {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(16px, -50%); /* 16px à droite du point, centré en hauteur */
+  background: rgba(15, 15, 18, 0.95);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.14s ease, left 0.12s ease, top 0.12s ease;
+  z-index: 10;
+}
+
+/* Si le point est trop près du bord droit (ex. 2024), on passe à gauche du point */
+.tooltip-radar.a-gauche {
+  transform: translate(calc(-100% - 16px), -50%);
+}
+
+/* ranger slider */
+
+.filtre-annees {
+  max-width: 1100px;
+  margin: 0 auto 1rem;
+  padding: 0.9rem 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+.filtre-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  font-size: 0.9rem;
+}
+
+.range-double {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.range-double input[type="range"] {
+  position: absolute;
+  width: 100%;
+  pointer-events: none;
+  appearance: none;
+  background: transparent;
+}
+
+.range-double input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+.range-double input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #000000;
+  margin-top: -7px;
+  cursor: pointer;
+}
+
+/* Carte des radars */
+
+@media (max-width: 900px) {
+  .dispositionCarte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    width: 100%;
+    max-width: 1250px;
+  }
+}
+
+.dispositionCarte {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1250px;
+}
+
+.carteRadar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.carteRadar h2 {
+  font-size: 3rem;
+}
+
+.map-wrapper {
+  position: relative;
+  width: 1250px;
+  max-width: 100%;
+  height: 650px;
+  border-radius: 2%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+.filtres {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(20, 24, 33, 0.92);
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.filtres label {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#typeRadar {
+  padding: 6px 10px;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#typeRadar:focus {
+  outline: 2px solid #b11839;
+  outline-offset: 1px;
+}
+
+.maplibregl-popup-content,
+.maplibregl-popup-content strong {
+  color: #000000;
+}
+
+.map-lock-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.map-lock-overlay.is-unlocked {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* popup */
+
+
+#popup {
+  display: none;
+  background-color: rgba(0, 0, 0, 0.7);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#popup.open{
+ 
+  display: flex;
+ 
+}
+
+#popup .popupMention{
+  display: flex;
+  flex-direction: column;
+  width: 1000px;
+  height: 600px;
+  justify-content: flex-start;
+  position: fixed;
+  background: rgba(20, 24, 33, 1);
+  border-radius: 2%;
+  
+}
+
+.popupMention button{
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin-right: 10px;
+  margin-block: 10px;
+  padding: 0;
+  width: 50px;
+  height: 50px;
+  background-color: rgba(0, 0, 0, 0);
+  border: rgba(0, 0, 0, 0);
+  cursor: pointer;
+}
+
+#popup2 {
+  display: none;
+  background-color: rgba(0, 0, 0, 0.7);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#popup2.open{
+  display: flex;
+}
+
+#popup2 .popupContacter{
+  display: flex;
+  flex-direction: column;
+  width: 1000px;
+  height: 600px;
+  justify-content: flex-start;
+  position: fixed;
+  background: rgba(20, 24, 33, 1);
+  border-radius: 2%;
+}
+
+.popupContacter button{
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin-right: 10px;
+  margin-block: 10px;
+  padding: 0;
+  width: 50px;
+  height: 50px;
+  background-color: rgba(0, 0, 0, 0);
+  border: rgba(0, 0, 0, 0);
+  cursor: pointer;
+}
+
+.contenue {
+  display: flex;
+  flex-direction: column;
+  padding-block: 30px;
+  padding-inline: 30px;
+  overflow-y: auto;
+}
+
+.contenue ul {
+  margin-block: 20px;
+  padding-inline: 10px;
+  list-style: none;
+}
+
+.contenue ul li {
+  font-size: 1.2rem;
+  margin-block: 10px;
+  list-style: none;
 }
