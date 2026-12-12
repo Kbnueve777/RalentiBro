@@ -88,32 +88,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("scroll", surlignerLien);
 
-    const openBtn = document.getElementById("mentionsLegales");
-const closeBtn = document.getElementById("close");
-const fenetre = document.getElementById("popup");
+function setupPopup(openId, closeId, popupId) {
+  const openBtn = document.getElementById(openId);
+  const closeBtn = document.getElementById(closeId);
+  const fenetre = document.getElementById(popupId);
 
-openBtn.addEventListener("click", (e) => {
-    e.preventDefault(); // empêche le lien de recharger ou scroller en haut
+  if (!openBtn || !closeBtn || !fenetre) return;
+
+  openBtn.addEventListener("click", (e) => {
+    e.preventDefault();
     fenetre.classList.add("open");
-});
+  });
 
-closeBtn.addEventListener("click", () => {
+  closeBtn.addEventListener("click", () => {
     fenetre.classList.remove("open");
+  });
+
+  fenetre.addEventListener("click", (e) => {
+  if (e.target === fenetre) {
+    fenetre.classList.remove("open");
+  }
 });
+}
 
- const openBtn2 = document.getElementById("nousContacter");
-const closeBtn2 = document.getElementById("close2");
-const fenetre2 = document.getElementById("popup2");
-
-openBtn2.addEventListener("click", (e) => {
-    e.preventDefault(); // empêche le lien de recharger ou scroller en haut
-    fenetre2.classList.add("open");
-});
-
-closeBtn2.addEventListener("click", () => {
-    fenetre2.classList.remove("open");
-});
-
+setupPopup("mentionsLegales", "close", "popup");
+setupPopup("nousContacter", "close2", "popup2");
 });
 
 
