@@ -2,24 +2,6 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("Le DOM est entièrement chargé.");
 
 
-
-
-  // const body = document.querySelector("body")
-  // let bodyClass = body.classList.contains
-
-  // animeBtn = document.querySelector(".btn-animation")
-  // animeBtn.addEventListener("click", () => {
-
-  //   if (bodyClass == "animation-on") {
-  //     body.classList.remove("animation-on")
-  //     console.log("animation desactive")
-  //   } else {
-  //     body.classList.add("animation-on")
-  //     console.log("animation active")
-  //   }
-
-  // })
-
   const hauteur = window.innerHeight;
   const scrollInd = document.querySelector(".scroll-indicator")
   const titre = document.querySelector("h1")
@@ -223,5 +205,33 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   init();
+
+
+  function setupPopup(openId, closeId, popupId) {
+    const openBtn = document.getElementById(openId);
+    const closeBtn = document.getElementById(closeId);
+    const fenetre = document.getElementById(popupId);
+
+    if (!openBtn || !closeBtn || !fenetre) return;
+
+    openBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      fenetre.classList.add("open");
+    });
+
+    closeBtn.addEventListener("click", () => {
+      fenetre.classList.remove("open");
+    });
+
+    fenetre.addEventListener("click", (e) => {
+      if (e.target === fenetre) {
+        fenetre.classList.remove("open");
+      }
+    });
+  }
+
+  setupPopup("mentionsLegales", "close", "popup");
+  setupPopup("nousContacter", "close2", "popup2");
+
 
 });

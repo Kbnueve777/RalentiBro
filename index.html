@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RalentiBro</title>
 
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.21.0/dist/maplibre-gl.css">
+
     <!-- feuilles de style -->
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="hologram.css">
@@ -21,14 +23,9 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
         rel="stylesheet">
 
-
-
-
 </head>
 
-<body class="animation-on">
-
-    <!-- <div class="btn-animation">animation</div> -->
+<body>
 
     <section id="Accueil">
         <nav>
@@ -93,9 +90,193 @@
     </section>
 
 
-    <footer>
-        <div class="logo"><a href="#Accueil" class="logo-link"><img src="Images/Logo.svg" alt="RalentiBro"></a></div>
-    </footer>
+    <!-- Graphique sur les recettes des radars -->
+  <section id="graphique2">
+    <script src="graphiqueRecette.js" type="module"></script>
+
+    <div class="graphiqueRecette">
+      <h2>Recette des radars</h2>
+    </div>
+  </section>
+
+  <section class="carteRadar">
+    <div class="dispositionCarte">
+      <h2>Carte des radars</h2>
+      <div class="contenantFiltre">
+        <div class="filtres">
+          <label for="typeRadar">Type de radars&nbsp;:</label>
+          <select name="typeRadar" id="typeRadar">
+            <option value="">--Veuillez choisir une option--</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-wrapper" id="map-wrapper">
+      <div id="map"></div>
+      <div class="map-lock-overlay" id="map-overlay">
+        <span>Cliquez sur la carte pour interagir</span>
+      </div>
+    </div>
+
+    <script type="module" src="mapRadar.js"></script>
+  </section>
+
+
+  <div id="popup">
+    <div class="popupMention" id="popupMention">
+      <button type="button" id="close" aria-label="Fermer">
+        <img src="Images/cross-svgrepo-com.svg" height="50" width="50" alt="Fermer">
+      </button>
+      <div class="contenue">
+        <h2>Mentions légales</h2>
+        <section>
+          <h3>Éditeur du site web :</h3>
+          <p>Ce site a été conçu et développé dans le cadre d'un projet étudiant à caractère pédagogique et non
+            commercial
+            au sein du BUT Métiers du Multimédia et de l'Internet (MMI) de l'Université Gustave Eiffel.
+            <br>
+            <strong>Responsables de la publication</strong> : Yogan CHRÉTIEN — Contact : <a
+              href="mailto:yogan.chretien@edu.univ-eiffel.fr">yogan.chretien@edu.univ-eiffel.fr</a>
+            <br><strong>Responsables de la publication</strong> : Matthias MARÉCHAL — Contact : <a
+              href="mailto:matthias.marechal@edu.univ-eiffel.fr">matthias.marechal@edu.univ-eiffel.fr</a>
+          </p>
+        </section>
+        <section>
+          <h3>Hébergeurs :</h3>
+          <p>Ce site internet est hébergé par la société <a href="https://github.com" target="_blank">GitHub</a>. Pour
+            contacter cet hébergeur :
+            <br>
+            <strong>Adresse électronique</strong> : <a href="mailto:dpo@github.com">dpo@github.com</a>
+            <br>
+            <strong>Adresses postales</strong> :
+            <br> 88 Colin P. Kelly Jr Street, San Francisco, CA 94107 United States
+            <br>GitHub B.V. Prins Bernhardplein 200, Amsterdam 1097JB The Netherlands
+          </p>
+        </section>
+        <section>
+          <h3>Données utilisées</h3>
+          <h4>Données ouvertes (data.gouv.fr)</h3>
+            <p>
+              Une partie des données utilisées sur ce site provient de la plateforme publique
+              <a href="https://www.data.gouv.fr/" target="_blank">data.gouv.fr</a>
+              (jeu de données : <em>Liste des radars fixes en France</em>, produit par <em>Ministère de
+                l'Intérieur</em>,
+              ), diffusé sous <em>Licence Ouverte / Open Licence v2.0</em>.
+            </p>
+
+            <h4>Données compilées (Roole Data)</h3>
+              <p>
+                Les données relatives aux recettes des radars automatiques (période 2003–2024) proviennent du tableau
+                publié sur
+                <a href="https://data.roole.fr/infrastructures/radars/recettes-des-radars-automatiques?debut=1041379200000&amp;fin=1735689600000"
+                  target="_blank">
+                  Roole Data
+                </a>
+                (édité par Roole / IDENTICAR SAS.)
+              </p>
+              <p>Ce jeu de données agrège les sources suivantes :</p>
+              <ul>
+                <li>
+                  <a href="https://www.securite-routiere.gouv.fr/" target="_blank">
+                    Sécurité routière
+                  </a> (également citée via <em>Le Figaro</em>)
+                </li>
+                <li>
+                  <a href="https://www.budget.gouv.fr/" target="_blank">
+                    Ministère de l'Économie et des Finances (budget.gouv.fr)
+                  </a>
+                </li>
+                <li>Cour des Comptes (via <em><a
+                      href="https://www.caradisiac.com/amendes-routieres-radar-et-autres-des-recettes-en-forte-hausse-en-2023-208427.htm"
+                      target="_blank">Caradisiac</a></em>)</li>
+                <li>
+                  <a href="https://www.largus.fr/" target="_blank">
+                    L'Argus
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.radars-auto.com/" target="_blank">
+                    Radars-Auto
+                  </a>
+                </li>
+              </ul>
+              <p>
+                Ces données sont exploitées et visualisées à des fins strictement pédagogiques. L'éditeur du site ne
+                saurait être tenu responsable d'éventuelles erreurs ou mises à jour ultérieures des données sources.
+              </p>
+        </section>
+        <section>
+          <h3>Propriété intellectuelle et crédits visuels</h3>
+          <p>
+            Les textes, le code source et les visualisations réalisés spécifiquement pour ce projet appartiennent à
+            leurs auteurs.
+          </p>
+          <p>Crédits des ressources visuelles externes utilisées :</p>
+          <ul>
+            <li>
+              <strong>[Description de l'image 1] :</strong> [Nom de l'auteur] —
+              <a href="[URL_DE_LA_SOURCE_IMAGE_1]" target="_blank" rel="noopener noreferrer">[Nom de la plateforme /
+                source]</a>
+              (Licence : [ex. CC BY 4.0 / Libre de droits]).
+            </li>
+            <li>
+              <strong>[Description de l'image 2] :</strong> [Nom de l'auteur] —
+              <a href="[URL_DE_LA_SOURCE_IMAGE_2]" target="_blank" rel="noopener noreferrer">[Nom de la plateforme /
+                source]</a>
+              (Licence : [ex. CC0 / Libre de droits]).
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h3>Données personnelles et cookies</h3>
+          <p>
+            Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie publicitaire ni outil de suivi
+            tiers.  Toutefois, pour des raisons techniques et de sécurité, l'hébergeur <strong>GitHub, Inc.</strong> enregistre
+            automatiquement certaines données de connexion lors de la consultation du site (notamment l'adresse IP des
+            visiteurs), conformément à sa
+            <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement"
+              target="_blank" rel="noopener noreferrer">
+              Déclaration de confidentialité
+            </a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="popup2">
+    <div class="popupContacter" id="popupContacter">
+      <button type="button" id="close2" aria-label="Fermer">
+        <img src="Images/cross-svgrepo-com.svg" height="50" width="50" alt="Fermer">
+      </button>
+      <div class="contenue">
+        <h2>Yogan CHRÉTIEN</h2>
+
+        <ul>
+          <li><a href="https://www.linkedin.com/in/yogan-chr%C3%A9tien/" target="_blank">Linkedin</a></li>
+          <li><a href="https://github.com/Kbnueve777" target="_blank">Github</a></li>
+          <li><a href="mailto:yogan.chpro@gmail.com">yogan.chpro@gmail.com</a></li>
+        </ul>
+        <h2>Matthias MARÉCHAL</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/matthias-marechal/" target="_blank">Linkedin</a></li>
+          <li><a href="https://github.com/matthias77440-ux" target="_blank">Github</a></li>
+          <li><a href="mailto:matthias77440@gmail.com">matthias77440@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="logo">
+      <a href="#Accueil" class="logo-link"><img src="Images/Logo.svg" alt="RalentiBro"></a>
+    </div>
+    <div class="bandeFooter">
+      <a href="#" id="mentionsLegales">Mentions légales</a>
+      <a href="#" id="nousContacter">Nous contacter</a>
+    </div>
+  </footer>
 </body>
 
 </html>
