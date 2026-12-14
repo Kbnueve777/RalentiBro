@@ -25,6 +25,7 @@ Ce jeu de données agrège les sources suivantes :
 Ces données sont exploitées et visualisées à des fins strictement pédagogiques. L'éditeur du site ne saurait être tenu responsable d'éventuelles erreurs ou mises à jour ultérieures des données sources.
 ## 🧑‍💻 Développeurs
 Ce site a été développé par Matthias MARÉCHAL et Yogan CHRÉTIEN.
+L'IA Claude et Gemini ont été utilisés pour débuguer, créer certaines fonctions de JS. 
 
 
 
