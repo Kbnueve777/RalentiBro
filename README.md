@@ -1,9 +1,9 @@
 
 # RalentiBro 🚨
 
-Ce site web a été conçu dans le cadre d'un projet universitaire  à caractère pédagogique et non commercial de deuxième année en BUT MMI, intitulé DataViz. Nous devions concevoir un site de visualisation de données a travers différents graphiques.
+Ce site web a été conçu dans le cadre d'un projet universitaire à caractère pédagogique et non commercial de deuxième année en BUT MMI, intitulé DataViz. Nous devions concevoir un site de visualisation de données à travers différents graphiques.
 
-Le site RalentiBro a été conçu afin d'illustrer des données a travers un graphique, des courbes et une carte sur les radars en France. 
+Le site RalentiBro a été conçu afin d'illustrer des données à travers un graphique, des courbes et une carte sur les radars en France. 
 
 ## 📊 Données utilisées
 #### Données ouvertes (data.gouv.fr)
