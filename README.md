@@ -37,3 +37,6 @@ Ce site a été développé par Matthias MARÉCHAL et Yogan CHRÉTIEN.
 [![linkedin](https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yogan-chr%C3%A9tien/)
 [![Email](https://img.shields.io/badge/Email-0078D4?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:yogan.chpro@gmail.com)
 
+## Licence
+
+Projet réalisé dans un cadre scolaire — non destiné à un usage commercial.
