@@ -14,6 +14,7 @@
 
     <!-- feuiles Js -->
     <script src="script.js"></script>
+    <script src="scroller.js"></script>
 
     <!-- Google Fonts -->
 
@@ -34,8 +35,9 @@
             <ul>
                 <li><a href="#Accueil">Accueil</a></li>
                 <li><a href="#Explication">Explication</a></li>
-                <li><a href="#Graphique1">Graphique 1</a></li>
-                <li><a href="#Graphique2">Graphique 2</a></li>
+                <li><a href="#redirigeur">Chiffres</a></li>
+                <li><a href="#Recette">Recette</a></li>
+                <li><a href="#Carte">Carte</a></li>
             </ul>
         </nav>
 
@@ -65,218 +67,246 @@
         </div>
     </section>
 
-    <section id="Graphique-1">
+    <section id="Nombre">
         <div id="scene">
-            <canvas id="canvas"></canvas>
-
+            <canvas id="canvas" role="img"
+                aria-label="Les radars en France en 2025 : nombre par type. Il y a : 554 radars de type ETD, 605 radars de type ETF, 496 radars de type ETFR, 1492 radars de type ETT et 162 autres radars"></canvas>
         </div>
 
-        <h3>Principaux</h3>
+        <div id="redirigeur"></div>
+
+        <div class="slider">
+            <div class="principaux">
+                <h3>Principaux</h3>
+                <div class="card-list">
+                    <img src="plaques/plaque-ETD.webp" alt="ETD = Équipement de Terrain Discriminant" class="card">
+                    <img src="plaques/plaque-ETF.webp" alt="ETF = Équipement de Terrain Fixe" class="card">
+                    <img src="plaques/plaque-ETFR.webp" alt="ETFR = Équipement de Terrain Feux Rouges" class="card">
+                    <img src="plaques/plaque-ETT.webp" alt="ETT = Équipement de Terrain Tourelle" class="card">
+                </div>
+            </div>
+            <div class="autres">
+                <h3>Autres</h3>
+                <div class="card-list">
+                    <img src="plaques/plaque-ETPN.webp" alt="ETPN = Équipement de Terrain Passage à Niveau" class="card">
+                    <img src="plaques/plaque-ETU.webp" alt="ETU = Équipement de Terrain Urbain" class="card">
+                    <img src="plaques/plaque-ETVM.webp" alt="ETVM = Équipement de Terrain Vitesse Moyenne" class="card">
+                </div>
+            </div>
+
+            <div class="scroll-bar">
+                <img src="Images/Left Button.svg" alt="" class="fleche-gauche">
+                <div class="scroller">
+                    <img src="Images/Handler.svg" alt="" class="handler" draggable="false">
+                </div>
+                <img src="Images/Right Button.svg" alt="" class="fleche-droite">
+            </div>
+        </div>
+
         
-        <div class="card-list 1">
-            <img src="plaques/plaque-ETD.webp" alt="" class="card">
-            <img src="plaques/plaque-ETF.webp" alt="" class="card">
-            <img src="plaques/plaque-ETFR.webp" alt="" class="card">
-            <img src="plaques/plaque-ETT.webp" alt="" class="card">
-        </div>
 
-        <h3>Autres</h3>
 
-        <div class="card-list 2">
-            <img src="plaques/plaque-ETPN.webp" alt="" class="card">
-            <img src="plaques/plaque-ETU.webp" alt="" class="card">
-            <img src="plaques/plaque-ETVM.webp" alt="" class="card">
-        </div>
     </section>
 
 
+
+
     <!-- Graphique sur les recettes des radars -->
-  <section id="graphique2">
-    <script src="graphiqueRecette.js" type="module"></script>
+    <section id="Recette">
+        <script src="graphiqueRecette.js" type="module"></script>
 
-    <div class="graphiqueRecette">
-      <h2>Recette des radars</h2>
-    </div>
-  </section>
-
-  <section class="carteRadar">
-    <div class="dispositionCarte">
-      <h2>Carte des radars</h2>
-      <div class="contenantFiltre">
-        <div class="filtres">
-          <label for="typeRadar">Type de radars&nbsp;:</label>
-          <select name="typeRadar" id="typeRadar">
-            <option value="">--Veuillez choisir une option--</option>
-          </select>
+        <div class="graphiqueRecette">
+            <h2>Recette des radars</h2>
         </div>
-      </div>
+    </section>
+
+    <section class="carteRadar" id="Carte">
+        <div class="dispositionCarte">
+            <h2>Carte des radars</h2>
+            <div class="contenantFiltre">
+                <div class="filtres">
+                    <label for="typeRadar">Type de radars&nbsp;:</label>
+                    <select name="typeRadar" id="typeRadar">
+                        <option value="">--Veuillez choisir une option--</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-wrapper" id="map-wrapper">
+            <div id="map"></div>
+            <div class="map-lock-overlay" id="map-overlay">
+                <span>Cliquez sur la carte pour interagir</span>
+            </div>
+        </div>
+
+        <script type="module" src="mapRadar.js"></script>
+    </section>
+
+
+    <div id="popup">
+        <div class="popupMention" id="popupMention">
+            <button type="button" id="close" aria-label="Fermer">
+                <img src="Images/cross-svgrepo-com.svg" height="50" width="50" alt="Fermer">
+            </button>
+            <div class="contenue">
+                <h2>Mentions légales</h2>
+                <section>
+                    <h3>Éditeur du site web :</h3>
+                    <p>Ce site a été conçu et développé dans le cadre d'un projet étudiant à caractère pédagogique et
+                        non
+                        commercial
+                        au sein du BUT Métiers du Multimédia et de l'Internet (MMI) de l'Université Gustave Eiffel.
+                        <br>
+                        <strong>Responsables de la publication</strong> : Yogan CHRÉTIEN — Contact : <a
+                            href="mailto:yogan.chretien@edu.univ-eiffel.fr">yogan.chretien@edu.univ-eiffel.fr</a>
+                        <br><strong>Responsables de la publication</strong> : Matthias MARÉCHAL — Contact : <a
+                            href="mailto:matthias.marechal@edu.univ-eiffel.fr">matthias.marechal@edu.univ-eiffel.fr</a>
+                    </p>
+                </section>
+                <section>
+                    <h3>Hébergeurs :</h3>
+                    <p>Ce site internet est hébergé par la société <a href="https://github.com"
+                            target="_blank">GitHub</a>. Pour
+                        contacter cet hébergeur :
+                        <br>
+                        <strong>Adresse électronique</strong> : <a href="mailto:dpo@github.com">dpo@github.com</a>
+                        <br>
+                        <strong>Adresses postales</strong> :
+                        <br> 88 Colin P. Kelly Jr Street, San Francisco, CA 94107 United States
+                        <br>GitHub B.V. Prins Bernhardplein 200, Amsterdam 1097JB The Netherlands
+                    </p>
+                </section>
+                <section>
+                    <h3>Données utilisées</h3>
+                    <h4>Données ouvertes (data.gouv.fr)</h3>
+                        <p>
+                            Une partie des données utilisées sur ce site provient de la plateforme publique
+                            <a href="https://www.data.gouv.fr/" target="_blank">data.gouv.fr</a>
+                            (jeu de données : <em>Liste des radars fixes en France</em>, produit par <em>Ministère de
+                                l'Intérieur</em>,
+                            ), diffusé sous <em>Licence Ouverte / Open Licence v2.0</em>.
+                        </p>
+
+                        <h4>Données compilées (Roole Data)</h3>
+                            <p>
+                                Les données relatives aux recettes des radars automatiques (période 2003–2024)
+                                proviennent du tableau
+                                publié sur
+                                <a href="https://data.roole.fr/infrastructures/radars/recettes-des-radars-automatiques?debut=1041379200000&amp;fin=1735689600000"
+                                    target="_blank">
+                                    Roole Data
+                                </a>
+                                (édité par Roole / IDENTICAR SAS.)
+                            </p>
+                            <p>Ce jeu de données agrège les sources suivantes :</p>
+                            <ul>
+                                <li>
+                                    <a href="https://www.securite-routiere.gouv.fr/" target="_blank">
+                                        Sécurité routière
+                                    </a> (également citée via <em>Le Figaro</em>)
+                                </li>
+                                <li>
+                                    <a href="https://www.budget.gouv.fr/" target="_blank">
+                                        Ministère de l'Économie et des Finances (budget.gouv.fr)
+                                    </a>
+                                </li>
+                                <li>Cour des Comptes (via <em><a
+                                            href="https://www.caradisiac.com/amendes-routieres-radar-et-autres-des-recettes-en-forte-hausse-en-2023-208427.htm"
+                                            target="_blank">Caradisiac</a></em>)</li>
+                                <li>
+                                    <a href="https://www.largus.fr/" target="_blank">
+                                        L'Argus
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.radars-auto.com/" target="_blank">
+                                        Radars-Auto
+                                    </a>
+                                </li>
+                            </ul>
+                            <p>
+                                Ces données sont exploitées et visualisées à des fins strictement pédagogiques.
+                                L'éditeur du site ne
+                                saurait être tenu responsable d'éventuelles erreurs ou mises à jour ultérieures des
+                                données sources.
+                            </p>
+                </section>
+                <section>
+                    <h3>Propriété intellectuelle et crédits visuels</h3>
+                    <p>
+                        Les textes, le code source et les visualisations réalisés spécifiquement pour ce projet
+                        appartiennent à
+                        leurs auteurs.
+                    </p>
+                    <p>Crédits des ressources visuelles externes utilisées :</p>
+                    <ul>
+                        <li>
+                            <strong>Voiture noire :</strong> FBO Media —
+                            <a href="https://images.pexels.com/photos/40426741/pexels-photo-40426741.jpeg"
+                                target="_blank" rel="noopener noreferrer">Pexels</a>
+                            (Licence : Libre de droits).
+                        </li>
+                        <li>
+                            <strong>Fumée :</strong> Jan Kopřiva —
+                            <a href="https://images.unsplash.com/photo-1613862071626-6219d5ddc144?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                                target="_blank" rel="noopener noreferrer">Unsplash</a>
+                            (Licence : Unsplash / Libre de droits).
+                        </li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Données personnelles et cookies</h3>
+                    <p>
+                        Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie publicitaire ni outil de
+                        suivi
+                        tiers. Toutefois, pour des raisons techniques et de sécurité, l'hébergeur <strong>GitHub,
+                            Inc.</strong> enregistre
+                        automatiquement certaines données de connexion lors de la consultation du site (notamment
+                        l'adresse IP des
+                        visiteurs), conformément à sa
+                        <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement"
+                            target="_blank" rel="noopener noreferrer">
+                            Déclaration de confidentialité
+                        </a>.
+                    </p>
+                </section>
+            </div>
+        </div>
     </div>
 
-    <div class="map-wrapper" id="map-wrapper">
-      <div id="map"></div>
-      <div class="map-lock-overlay" id="map-overlay">
-        <span>Cliquez sur la carte pour interagir</span>
-      </div>
+    <div id="popup2">
+        <div class="popupContacter" id="popupContacter">
+            <button type="button" id="close2" aria-label="Fermer">
+                <img src="Images/cross-svgrepo-com.svg" height="50" width="50" alt="Fermer">
+            </button>
+            <div class="contenue">
+                <h2>Yogan CHRÉTIEN</h2>
+
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/yogan-chr%C3%A9tien/" target="_blank">Linkedin</a></li>
+                    <li><a href="https://github.com/Kbnueve777" target="_blank">Github</a></li>
+                    <li><a href="mailto:yogan.chpro@gmail.com">yogan.chpro@gmail.com</a></li>
+                </ul>
+                <h2>Matthias MARÉCHAL</h2>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/matthias-marechal/" target="_blank">Linkedin</a></li>
+                    <li><a href="https://github.com/matthias77440-ux" target="_blank">Github</a></li>
+                    <li><a href="mailto:matthias77440@gmail.com">matthias77440@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
     </div>
 
-    <script type="module" src="mapRadar.js"></script>
-  </section>
-
-
-  <div id="popup">
-    <div class="popupMention" id="popupMention">
-      <button type="button" id="close" aria-label="Fermer">
-        <img src="Images/cross-svgrepo-com.svg" height="50" width="50" alt="Fermer">
-      </button>
-      <div class="contenue">
-        <h2>Mentions légales</h2>
-        <section>
-          <h3>Éditeur du site web :</h3>
-          <p>Ce site a été conçu et développé dans le cadre d'un projet étudiant à caractère pédagogique et non
-            commercial
-            au sein du BUT Métiers du Multimédia et de l'Internet (MMI) de l'Université Gustave Eiffel.
-            <br>
-            <strong>Responsables de la publication</strong> : Yogan CHRÉTIEN — Contact : <a
-              href="mailto:yogan.chretien@edu.univ-eiffel.fr">yogan.chretien@edu.univ-eiffel.fr</a>
-            <br><strong>Responsables de la publication</strong> : Matthias MARÉCHAL — Contact : <a
-              href="mailto:matthias.marechal@edu.univ-eiffel.fr">matthias.marechal@edu.univ-eiffel.fr</a>
-          </p>
-        </section>
-        <section>
-          <h3>Hébergeurs :</h3>
-          <p>Ce site internet est hébergé par la société <a href="https://github.com" target="_blank">GitHub</a>. Pour
-            contacter cet hébergeur :
-            <br>
-            <strong>Adresse électronique</strong> : <a href="mailto:dpo@github.com">dpo@github.com</a>
-            <br>
-            <strong>Adresses postales</strong> :
-            <br> 88 Colin P. Kelly Jr Street, San Francisco, CA 94107 United States
-            <br>GitHub B.V. Prins Bernhardplein 200, Amsterdam 1097JB The Netherlands
-          </p>
-        </section>
-        <section>
-          <h3>Données utilisées</h3>
-          <h4>Données ouvertes (data.gouv.fr)</h3>
-            <p>
-              Une partie des données utilisées sur ce site provient de la plateforme publique
-              <a href="https://www.data.gouv.fr/" target="_blank">data.gouv.fr</a>
-              (jeu de données : <em>Liste des radars fixes en France</em>, produit par <em>Ministère de
-                l'Intérieur</em>,
-              ), diffusé sous <em>Licence Ouverte / Open Licence v2.0</em>.
-            </p>
-
-            <h4>Données compilées (Roole Data)</h3>
-              <p>
-                Les données relatives aux recettes des radars automatiques (période 2003–2024) proviennent du tableau
-                publié sur
-                <a href="https://data.roole.fr/infrastructures/radars/recettes-des-radars-automatiques?debut=1041379200000&amp;fin=1735689600000"
-                  target="_blank">
-                  Roole Data
-                </a>
-                (édité par Roole / IDENTICAR SAS.)
-              </p>
-              <p>Ce jeu de données agrège les sources suivantes :</p>
-              <ul>
-                <li>
-                  <a href="https://www.securite-routiere.gouv.fr/" target="_blank">
-                    Sécurité routière
-                  </a> (également citée via <em>Le Figaro</em>)
-                </li>
-                <li>
-                  <a href="https://www.budget.gouv.fr/" target="_blank">
-                    Ministère de l'Économie et des Finances (budget.gouv.fr)
-                  </a>
-                </li>
-                <li>Cour des Comptes (via <em><a
-                      href="https://www.caradisiac.com/amendes-routieres-radar-et-autres-des-recettes-en-forte-hausse-en-2023-208427.htm"
-                      target="_blank">Caradisiac</a></em>)</li>
-                <li>
-                  <a href="https://www.largus.fr/" target="_blank">
-                    L'Argus
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.radars-auto.com/" target="_blank">
-                    Radars-Auto
-                  </a>
-                </li>
-              </ul>
-              <p>
-                Ces données sont exploitées et visualisées à des fins strictement pédagogiques. L'éditeur du site ne
-                saurait être tenu responsable d'éventuelles erreurs ou mises à jour ultérieures des données sources.
-              </p>
-        </section>
-        <section>
-          <h3>Propriété intellectuelle et crédits visuels</h3>
-          <p>
-            Les textes, le code source et les visualisations réalisés spécifiquement pour ce projet appartiennent à
-            leurs auteurs.
-          </p>
-          <p>Crédits des ressources visuelles externes utilisées :</p>
-          <ul>
-            <li>
-              <strong>[Description de l'image 1] :</strong> [Nom de l'auteur] —
-              <a href="[URL_DE_LA_SOURCE_IMAGE_1]" target="_blank" rel="noopener noreferrer">[Nom de la plateforme /
-                source]</a>
-              (Licence : [ex. CC BY 4.0 / Libre de droits]).
-            </li>
-            <li>
-              <strong>[Description de l'image 2] :</strong> [Nom de l'auteur] —
-              <a href="[URL_DE_LA_SOURCE_IMAGE_2]" target="_blank" rel="noopener noreferrer">[Nom de la plateforme /
-                source]</a>
-              (Licence : [ex. CC0 / Libre de droits]).
-            </li>
-          </ul>
-        </section>
-        <section>
-          <h3>Données personnelles et cookies</h3>
-          <p>
-            Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie publicitaire ni outil de suivi
-            tiers.  Toutefois, pour des raisons techniques et de sécurité, l'hébergeur <strong>GitHub, Inc.</strong> enregistre
-            automatiquement certaines données de connexion lors de la consultation du site (notamment l'adresse IP des
-            visiteurs), conformément à sa
-            <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement"
-              target="_blank" rel="noopener noreferrer">
-              Déclaration de confidentialité
-            </a>.
-          </p>
-        </section>
-      </div>
-    </div>
-  </div>
-
-  <div id="popup2">
-    <div class="popupContacter" id="popupContacter">
-      <button type="button" id="close2" aria-label="Fermer">
-        <img src="Images/cross-svgrepo-com.svg" height="50" width="50" alt="Fermer">
-      </button>
-      <div class="contenue">
-        <h2>Yogan CHRÉTIEN</h2>
-
-        <ul>
-          <li><a href="https://www.linkedin.com/in/yogan-chr%C3%A9tien/" target="_blank">Linkedin</a></li>
-          <li><a href="https://github.com/Kbnueve777" target="_blank">Github</a></li>
-          <li><a href="mailto:yogan.chpro@gmail.com">yogan.chpro@gmail.com</a></li>
-        </ul>
-        <h2>Matthias MARÉCHAL</h2>
-        <ul>
-          <li><a href="https://www.linkedin.com/in/matthias-marechal/" target="_blank">Linkedin</a></li>
-          <li><a href="https://github.com/matthias77440-ux" target="_blank">Github</a></li>
-          <li><a href="mailto:matthias77440@gmail.com">matthias77440@gmail.com</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="logo">
-      <a href="#Accueil" class="logo-link"><img src="Images/Logo.svg" alt="RalentiBro"></a>
-    </div>
-    <div class="bandeFooter">
-      <a href="#" id="mentionsLegales">Mentions légales</a>
-      <a href="#" id="nousContacter">Nous contacter</a>
-    </div>
-  </footer>
+    <footer>
+        <div class="logo">
+            <a href="#Accueil" class="logo-link"><img src="Images/Logo.svg" alt="RalentiBro"></a>
+        </div>
+        <div class="bandeFooter">
+            <a href="#" id="mentionsLegales">Mentions légales</a>
+            <a href="#" id="nousContacter">Nous contacter</a>
+        </div>
+    </footer>
 </body>
 
 </html>

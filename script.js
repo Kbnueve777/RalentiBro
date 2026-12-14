@@ -38,18 +38,54 @@ document.addEventListener("DOMContentLoaded", () => {
     event.style.width = (90 - progress * 30) + "%";
   }
 
+  //Change les valeurs pour le responsive
+  let tailleEcran = window.innerWidth
 
+  let tailleTitre
+
+  let tailleCanvas
+
+  function mettreAJourTaille() {
+
+    tailleEcran = window.innerWidth
+
+    if (tailleEcran <= 700) {
+      tailleTitre = ['3.3rem', '4.3rem']
+    } else {
+      tailleTitre = ['5rem', '6rem']
+    }
+
+    // if(tailleEcran >= 1035){
+    //   tailleCanvas = ['90%', '100%']
+    // } else {
+    //   tailleCanvas = ['50%', '60%']
+    // }
+
+    titre.style.fontSize = tailleTitre[1]
+  }
+
+  window.addEventListener("resize", mettreAJourTaille)
+  mettreAJourTaille()
+
+
+
+  console.log('tailleTitre', tailleTitre)
 
   // Fait disparaitre le chevron au scroll
   function onScroll() {
+
     // ? -> si la condition est rempli alors valeur de l'opacité à 0 
     // : -> sinon opacité à 1
     scrollInd.style.opacity = window.scrollY > 300 ? "0" : "0.8";
 
     //même chose mais pour le titre avec changement de taille de police en plus
     titre.style.opacity = window.scrollY > 200 ? "0.1" : "1";
-    titre.style.fontSize = window.scrollY > 200 ? "5rem" : "6rem";
 
+    if (tailleEcran >= 900) {
+      titre.style.fontSize = window.scrollY > 200 ? tailleTitre[0] : tailleTitre[1];
+    } else {
+      titre.style.fontSize = window.scrollY > 200 ? tailleTitre[0] : tailleTitre[1];
+    }
     resize(voiture)
 
     fumee.style.transform = GetSize(sectionExp) < 500 ? "translateX(100px)" : "translateX(-100px)";
@@ -76,8 +112,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // Surligne le lien du menu correspondant à la section visible
   const accueilSection = document.getElementById("Accueil");
   const explicationSection = document.getElementById("Explication");
+  const nombreSection = document.getElementById("Nombre");
+  const recetteSection = document.getElementById("Recette");
+  const carteSection = document.getElementById("Carte");
 
-  const sections = [accueilSection, explicationSection];
+  const sections = [accueilSection, explicationSection, nombreSection, recetteSection, carteSection];
   const liens = document.querySelectorAll("nav a:not(.logo-link, .retour-top)");
 
   function surlignerLien() {
@@ -102,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
   //  ANIMATION DU CANVAS 
   //_________________________
 
-  //code ci dessous généré par IA : https://claude.ai/share/7562f5b7-0ece-43e4-b6d5-d688ca05f224
+  //code ci dessous codé avec l'aide de l'IA : https://claude.ai/share/7562f5b7-0ece-43e4-b6d5-d688ca05f224
 
   const canvas = document.getElementById('canvas');
   const ctx = canvas.getContext('2d');
@@ -119,14 +158,14 @@ document.addEventListener("DOMContentLoaded", () => {
   let derniere = -1;  // dernière frame dessinée
 
   // Taille du canvas (netteté sur écrans haute densité)
-  function redimensionner() {
+  const observateur = new ResizeObserver(entrees => {
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
+    const { width, height } = entrees[0].contentRect;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
     derniere = -1; // force le redessin
-  }
-  window.addEventListener('resize', redimensionner);
-  redimensionner();
+  });
+  observateur.observe(canvas);
 
   // Dessine l'image en mode "cover" (remplit l'écran sans déformer)
   function afficher(img) {
@@ -182,24 +221,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
       //Met le canvas à 90vw à la 75e image
       if (index >= 74) {
-
-        canvas.style.width = "90%";
-        canvas.style.margin = "0";
-        canvas.style.paddingTop = "100px";
+        canvas.style.width = '90%';
 
       } else {
-        canvas.style.width = "100%";
-        canvas.style.margin = "0";
-        canvas.style.paddingTop = "100px";
+        canvas.style.width = '100%';
       }
 
       if (index === 150) {
         console.log("Animation terminée !");
-        console.log("Frames[150] :", frames[150]);
+        // console.log("Frames[150] :", frames[150]);
 
-        frames[150].alt = "Les radars en France en 2025 : nombre par type. Il y a : 554 radars de type ETD, 605 radars de type ETF, 496 radars de type ETFR, 1492 radars de type ETT et 162 autres radars";
-        console.log("alt", frames[150].alt);
+        // frames[150].alt = "Les radars en France en 2025 : nombre par type. Il y a : 554 radars de type ETD, 605 radars de type ETF, 496 radars de type ETFR, 1492 radars de type ETT et 162 autres radars";
+        // console.log("alt", frames[150].alt);
+
       }
+
     }
     requestAnimationFrame(boucle);
   }
@@ -232,6 +268,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   setupPopup("mentionsLegales", "close", "popup");
   setupPopup("nousContacter", "close2", "popup2");
+
+
+
+  
+
 
 
 });
