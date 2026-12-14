@@ -170,8 +170,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Dessine l'image en mode "cover" (remplit l'écran sans déformer)
   function afficher(img) {
     const cw = canvas.width, ch = canvas.height;
-    const ratio = Math.max(cw / img.width, ch / img.height);
+    const ratio = Math.min(cw / img.width, ch / img.height); // min au lieu de max
     const w = img.width * ratio, h = img.height * ratio;
+    ctx.clearRect(0, 0, cw, ch);
     ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
   }
 
@@ -203,45 +204,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const scene = document.getElementById('scene');
 
-  window.addEventListener('scroll', () => {
+  function majCible() {
     const rect = scene.getBoundingClientRect();
     const distance = scene.offsetHeight - window.innerHeight;
-    cible = Math.min(1, Math.max(0, -rect.top / distance));
+    cible = distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 0;
+  }
 
-  });
+  window.addEventListener('scroll', majCible);
+  window.addEventListener('resize', majCible);
+  majCible(); // calcul initial au chargement
 
 
   function boucle() {
     actuel += (cible - actuel) * 0.1; // lissage
 
     const index = Math.round(actuel * (TOTAL - 1));
+
     if (index !== derniere && frames[index]) {
       afficher(frames[index]);
       derniere = index;
 
-      //Met le canvas à 90vw à la 75e image
-      if (index >= 74) {
-        canvas.style.width = '90%';
-
-      } else {
-        canvas.style.width = '100%';
-      }
+      // Canvas à 90 % à partir de la 75e image
+      canvas.classList.toggle('reduit', index >= 74);
 
       if (index === 150) {
         console.log("Animation terminée !");
-        // console.log("Frames[150] :", frames[150]);
-
-        // frames[150].alt = "Les radars en France en 2025 : nombre par type. Il y a : 554 radars de type ETD, 605 radars de type ETF, 496 radars de type ETFR, 1492 radars de type ETT et 162 autres radars";
-        // console.log("alt", frames[150].alt);
-
       }
-
     }
-    requestAnimationFrame(boucle);
+
+    requestAnimationFrame(boucle); // hors du if : la boucle ne s'arrête jamais
   }
-
   init();
-
 
   function setupPopup(openId, closeId, popupId) {
     const openBtn = document.getElementById(openId);
@@ -271,7 +264,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  
 
 
 

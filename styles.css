@@ -7,7 +7,7 @@
     font-style: normal;
     text-decoration: none;
     margin: 0;
-    
+
 }
 
 
@@ -283,14 +283,34 @@ a:not(.logo-link, .retour-top):hover::before {
 
     /* IA */
     position: sticky;
-    top: 100px;
+    top: 0;
     display: block;
-    height: calc(100svh - 100px);
-    width: auto;
-    margin: 0;
-    transition: width 0.4s ease;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    margin: 0 auto;
+    padding-top: 100px;
     z-index: -11;
     /* background-color: red; */
+}
+
+#scene canvas.reduit {
+    width: 90%;
+    margin-left: 0;
+    padding-top: 50px;
+}
+
+@media screen and (width <=950px) {
+    #Explication {
+        margin-bottom: 150px;
+    }
+
+}
+
+@media screen and (width <=500px) {
+    #Explication {
+        margin-bottom: 10px;
+    }
 }
 
 #Nombre h3 {
@@ -394,6 +414,12 @@ a:not(.logo-link, .retour-top):hover::before {
     max-width: 900px;
 }
 
+@media screen and (width <=950px){
+    .slider {
+        margin-top: 0px;
+    }
+}
+
 @media screen and (width <=750px) {
     .slider {
         width: 550px;
@@ -415,12 +441,13 @@ a:not(.logo-link, .retour-top):hover::before {
         display: none;
     }
 
-    .fleche-droite, .fleche-gauche{
+    .fleche-droite,
+    .fleche-gauche {
         scale: 1.2;
     }
 }
 
-@media screen and (width <=650px){
+@media screen and (width <=650px) {
     .slider {
         width: 400px;
     }
